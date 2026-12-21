@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+# resultados generados y datos reales: no se suben
+resultados/
+salida/
+*_real.csv
+*.xlsx

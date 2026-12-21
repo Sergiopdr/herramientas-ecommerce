@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de rentabilidad Amazon FBA</title>
+<meta name="description" content="Calcula beneficio, margen, ROI, ACoS de equilibrio y CPC máximo de un producto en Amazon FBA. Gratis y sin registro.">
+<style>
+  :root { --fondo:#f6f7f9; --tarjeta:#fff; --texto:#1d2330; --suave:#5b6474; --borde:#dfe3ea; --acento:#1f6feb; --ok:#1a7f37; --mal:#cf222e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo:#0f1218; --tarjeta:#171b23; --texto:#e6e9ef; --suave:#9aa3b2; --borde:#2a303c; --acento:#4c8dff; --ok:#3fb950; --mal:#f85149; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fondo); color:var(--texto); line-height:1.45; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  p.sub { color: var(--suave); margin: 0 0 24px; }
+  .rejilla { display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 760px) { .rejilla { grid-template-columns: 1fr; } }
+  .tarjeta { background:var(--tarjeta); border:1px solid var(--borde); border-radius:12px; padding:20px; }
+  h2 { font-size: 1rem; margin: 0 0 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--suave); }
+  label { display:grid; grid-template-columns: 1fr 130px; align-items:center; gap:10px; margin-bottom:10px; font-size:.95rem; }
+  label small { display:block; color:var(--suave); font-size:.78rem; }
+  input { width:100%; padding:8px 10px; border:1px solid var(--borde); border-radius:8px; background:var(--fondo); color:var(--texto); font-size:1rem; text-align:right; }
+  input:focus { outline:2px solid var(--acento); border-color:transparent; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric: tabular-nums; }
+  td { padding:6px 0; border-bottom:1px solid var(--borde); }
+  td:last-child { text-align:right; }
+  tr.resta td:first-child { padding-left:14px; color:var(--suave); }
+  tr.total td { font-weight:700; font-size:1.1rem; border-bottom:none; padding-top:12px; }
+  .kpis { display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; margin-top:16px; }
+  .kpi { border:1px solid var(--borde); border-radius:10px; padding:12px; }
+  .kpi span { display:block; color:var(--suave); font-size:.8rem; }
+  .kpi b { font-size:1.35rem; font-variant-numeric: tabular-nums; }
+  .pos { color:var(--ok); } .neg { color:var(--mal); }
+  .aviso { margin-top:14px; font-size:.85rem; color:var(--suave); }
+  .objetivo { margin-top:20px; }
+  footer { margin-top:28px; font-size:.82rem; color:var(--suave); }
+  a { color: var(--acento); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Calculadora de rentabilidad Amazon FBA</h1>
+  <p class="sub">Beneficio, margen, ROI, ACoS de equilibrio y CPC máximo de un producto. Todo se calcula en tu navegador: no se envía ningún dato.</p>
+
+  <div class="rejilla">
+    <section class="tarjeta">
+      <h2>Datos del producto</h2>
+      <label>Precio de venta<small>con IVA, como se ve en Amazon</small><input id="precio" type="number" step="0.01" value="24.99"></label>
+      <label>Coste del producto<small>puesto en el almacén, sin IVA</small><input id="coste" type="number" step="0.01" value="5.20"></label>
+      <label>Tarifa FBA<small>logística por unidad, sin IVA</small><input id="fba" type="number" step="0.01" value="3.45"></label>
+      <label>Comisión por referencia (%)<small>depende de la categoría</small><input id="comision" type="number" step="0.1" value="15"></label>
+      <label>IVA (%)<small>21 en España, 19 en Alemania…</small><input id="iva" type="number" step="0.1" value="21"></label>
+      <label>Otros costes por unidad<small>almacenaje, envío a Amazon…</small><input id="otros" type="number" step="0.01" value="0.30"></label>
+      <label>Publicidad por unidad<small>gasto en Ads ÷ unidades vendidas</small><input id="publi" type="number" step="0.01" value="1.50"></label>
+      <label>Tasa de conversión (%)<small>para el CPC máximo</small><input id="cvr" type="number" step="0.1" value="12"></label>
+
+      <div class="objetivo">
+        <h2>Precio para un margen objetivo</h2>
+        <label>Margen deseado (%)<input id="margenObj" type="number" step="0.5" value="25"></label>
+        <p id="precioObj" style="margin:4px 0 0;"></p>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Resultado por unidad</h2>
+      <table>
+        <tr><td>Precio con IVA</td><td id="r_precio"></td></tr>
+        <tr class="resta"><td>− IVA</td><td id="r_iva"></td></tr>
+        <tr class="resta"><td>− Comisión por referencia</td><td id="r_comision"></td></tr>
+        <tr class="resta"><td>− Tarifa FBA</td><td id="r_fba"></td></tr>
+        <tr class="resta"><td>− Coste del producto</td><td id="r_coste"></td></tr>
+        <tr class="resta"><td>− Otros costes</td><td id="r_otros"></td></tr>
+        <tr class="resta"><td>− Publicidad</td><td id="r_publi"></td></tr>
+        <tr class="total"><td>Beneficio</td><td id="r_beneficio"></td></tr>
+      </table>
+      <div class="kpis">
+        <div class="kpi"><span>Margen (sobre precio sin IVA)</span><b id="k_margen"></b></div>
+        <div class="kpi"><span>ROI (sobre coste)</span><b id="k_roi"></b></div>
+        <div class="kpi"><span>ACoS de equilibrio</span><b id="k_acos"></b></div>
+        <div class="kpi"><span>CPC máximo rentable</span><b id="k_cpc"></b></div>
+      </div>
+      <p class="aviso" id="aviso"></p>
+    </section>
+  </div>
+
+  <footer>
+    Supuestos: la comisión se aplica sobre el precio con IVA; las tarifas y costes se introducen sin IVA (recuperable si estás dado de alta).
+    Las tarifas de Amazon cambian: comprueba las vigentes en Seller Central. Parte de <a href="https://github.com/Sergiopdr/herramientas-ecommerce">herramientas-ecommerce</a> (licencia MIT).
+  </footer>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  const n = id => parseFloat($(id).value) || 0;
+  const eur = v => v.toLocaleString("es-ES", { style: "currency", currency: "EUR" });
+  const pct = v => isFinite(v) ? v.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " %" : "—";
+
+  function calcular() {
+    const precio = n("precio"), iva = n("iva"), com = n("comision");
+    const sinIva = precio / (1 + iva / 100);
+    const comision = precio * com / 100;
+    const antesPubli = sinIva - comision - n("fba") - n("coste") - n("otros");
+    const beneficio = antesPubli - n("publi");
+
+    $("r_precio").textContent = eur(precio);
+    $("r_iva").textContent = eur(precio - sinIva);
+    $("r_comision").textContent = eur(comision);
+    $("r_fba").textContent = eur(n("fba"));
+    $("r_coste").textContent = eur(n("coste"));
+    $("r_otros").textContent = eur(n("otros"));
+    $("r_publi").textContent = eur(n("publi"));
+    const rb = $("r_beneficio");
+    rb.textContent = eur(beneficio);
+    rb.className = beneficio >= 0 ? "pos" : "neg";
+
+    $("k_margen").textContent = precio > 0 ? pct(beneficio / sinIva * 100) : "—";
+    $("k_roi").textContent = n("coste") > 0 ? pct(beneficio / n("coste") * 100) : "—";
+    $("k_acos").textContent = precio > 0 ? pct(Math.max(antesPubli, 0) / precio * 100) : "—";
+    $("k_cpc").textContent = eur(Math.max(antesPubli, 0) * n("cvr") / 100);
+    $("aviso").textContent = beneficio < 0
+      ? "⚠ Con estos números pierdes dinero en cada unidad."
+      : "Si tu ACoS real supera el ACoS de equilibrio, las ventas con publicidad pierden dinero.";
+
+    const m = n("margenObj") / 100;
+    const div = (1 - m) / (1 + iva / 100) - com / 100;
+    const fijos = n("coste") + n("fba") + n("otros") + n("publi");
+    $("precioObj").innerHTML = div > 0
+      ? `Necesitas vender a <b>${eur(fijos / div)}</b> (IVA incluido).`
+      : "Ese margen no es alcanzable con esta comisión e IVA.";
+  }
+  document.querySelectorAll("input").forEach(i => i.addEventListener("input", calcular));
+  calcular();
+</script>
+</body>
+</html>
