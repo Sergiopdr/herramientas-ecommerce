@@ -4,7 +4,7 @@
 
 ## Reglas del proyecto
 
-1. **Sin dependencias externas.** Todo funciona con la librería estándar de Python 3.9+. Así cualquiera puede usarlo sin instalar nada.
+1. **Sin dependencias externas.** Todo funciona con la librería estándar de Python 3.10+. Así cualquiera puede usarlo sin instalar nada.
 2. **Una herramienta, un archivo ejecutable**, con `--help` y una explicación al principio del archivo (qué hace, supuestos y ejemplos de uso).
 3. **Datos de ejemplo** en la misma carpeta, inventados. Nunca subas informes reales de una cuenta ni datos de clientes.
 4. **Tests** en `tests/` para cada cálculo. Ejecuta `python -m unittest discover tests` antes de abrir el *pull request*.

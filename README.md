@@ -2,7 +2,7 @@
 
 Herramientas gratuitas y de código abierto para quien vende online, sobre todo en **Amazon**: rentabilidad FBA, revisión de listings, palabras clave de backend, análisis de publicidad, reposición de stock, análisis de reseñas y utilidades del día a día.
 
-- **Sin instalar nada:** solo necesitas Python 3.9 o superior. Ninguna herramienta usa librerías externas.
+- **Sin instalar nada:** solo necesitas Python 3.10 o superior. Ninguna herramienta usa librerías externas.
 - **Sin conectarse a tu cuenta:** trabajan con los informes que tú descargas. No envían datos a ningún sitio.
 - **En español**, pensadas para amazon.es y el resto de marketplaces europeos (IVA incluido en el precio, comas decimales, informes en español o en inglés).
 
